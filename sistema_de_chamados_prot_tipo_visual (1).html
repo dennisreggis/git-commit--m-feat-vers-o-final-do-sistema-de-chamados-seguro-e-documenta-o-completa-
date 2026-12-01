@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Chamados - Protótipo</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos adicionais para garantir que o fundo ocupe a altura toda se não houver muito conteúdo */
+        body, html {
+            height: 100%;
+            background-color: #f8f9fa; /* bg-light do bootstrap */
+        }
+        
+        /* Cursor em links falsos */
+        .fake-link {
+            cursor: pointer;
+            color: #0d6efd;
+            text-decoration: underline;
+        }
+        .fake-link:hover {
+            color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- TELA DE LOGIN                              -->
+    <!-- ========================================== -->
+    <div id="login-screen" class="d-flex align-items-center justify-content-center h-100">
+        <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+            <h3 class="text-center mb-4">Acesso ao Sistema</h3>
+            
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="emailInput" class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="emailInput" placeholder="carlos@empresa.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="passwordInput" class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="passwordInput" placeholder="senha123" required>
+                </div>
+                
+                <!-- O type="button" impede o form de tentar recarregar a página -->
+                <button type="button" id="btn-login" class="btn btn-primary w-100">Entrar</button>
+            </form>
+            
+            <div class="mt-3 text-center">
+                <span class="fake-link" onclick="alert('Esta é apenas uma demonstração visual. O registro não está ativo neste protótipo.')">Ainda não tem conta? Registe-se</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- TELA DO PAINEL / DASHBOARD (Oculta por padrão) -->
+    <!-- ========================================== -->
+    <div id="dashboard-screen" class="d-none">
+        
+        <!-- Navbar -->
+        <nav class="navbar navbar-dark bg-dark mb-4">
+            <div class="container-fluid">
+                <span class="navbar-brand mb-0 h1">Sistema de Chamados</span>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">Olá, Carlos (Funcionário)</span>
+                    <button type="button" id="btn-logout" class="btn btn-outline-light btn-sm">Sair</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <div class="container">
+            
+            <!-- Indicadores (Cards) -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card bg-warning text-dark h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Pendentes</h5>
+                            <p class="card-text fs-2 fw-bold">2</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card bg-info text-white h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Em Atendimento</h5>
+                            <p class="card-text fs-2 fw-bold">1</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card bg-success text-white h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Resolvidos</h5>
+                            <p class="card-text fs-2 fw-bold">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cabeçalho da Tabela -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Meus Chamados</h4>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#novoChamadoModal">
+                    Novo Chamado
+                </button>
+            </div>
+
+            <!-- Tabela -->
+            <div class="table-responsive shadow-sm">
+                <table class="table table-striped table-bordered bg-white mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Autor</th>
+                            <th>Título</th>
+                            <th>Prioridade</th>
+                            <th>Status</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Linha 1: Pendente / Alta -->
+                        <tr>
+                            <td>#001</td>
+                            <td>Carlos Silva</td>
+                            <td>Computador não liga após queda de energia</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                            <td><span class="badge bg-warning text-dark">Pendente</span></td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-info text-white me-1" data-bs-toggle="modal" data-bs-target="#verChamadoModal">Ver</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="confirm('Tem certeza que deseja excluir o chamado #001? (Simulação)')">Excluir</button>
+                            </td>
+                        </tr>
+                        
+                        <!-- Linha 2: Em Atendimento / Média -->
+                        <tr>
+                            <td>#002</td>
+                            <td>Carlos Silva</td>
+                            <td>Problema de acesso à VPN corporativa</td>
+                            <td><span class="badge bg-warning text-dark">Média</span></td>
+                            <td><span class="badge bg-info">Em atendimento</span></td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-info text-white me-1" onclick="alert('Simulação: Abrindo detalhes do chamado #002')">Ver</button>
+                                <!-- Excluir escondido/desabilitado na lógica real, mas visual aqui -->
+                                <button type="button" class="btn btn-sm btn-danger disabled" title="Apenas chamados pendentes podem ser excluídos">Excluir</button>
+                            </td>
+                        </tr>
+                        
+                        <!-- Linha 3: Resolvido / Baixa -->
+                        <tr>
+                            <td>#003</td>
+                            <td>Carlos Silva</td>
+                            <td>Solicitação de novo rato sem fios</td>
+                            <td><span class="badge bg-secondary">Baixa</span></td>
+                            <td><span class="badge bg-success">Resolvido</span></td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-info text-white me-1" onclick="alert('Simulação: Abrindo detalhes do chamado #003')">Ver</button>
+                                <button type="button" class="btn btn-sm btn-danger disabled">Excluir</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div> <!-- /container -->
+    </div> <!-- /dashboard-screen -->
+
+
+    <!-- ========================================== -->
+    <!-- MODAIS DO BOOTSTRAP                        -->
+    <!-- ========================================== -->
+
+    <!-- Modal Novo Chamado -->
+    <div class="modal fade" id="novoChamadoModal" tabindex="-1" aria-labelledby="novoChamadoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="novoChamadoModalLabel">Abrir Novo Chamado</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="tituloChamado" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="tituloChamado" placeholder="Resumo do problema">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="categoriaChamado" class="form-label">Categoria</label>
+                                <select class="form-select" id="categoriaChamado">
+                                    <option selected>Hardware</option>
+                                    <option value="1">Software</option>
+                                    <option value="2">Rede</option>
+                                    <option value="3">Acessos</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="prioridadeChamado" class="form-label">Prioridade</label>
+                                <select class="form-select" id="prioridadeChamado">
+                                    <option value="baixa">Baixa</option>
+                                    <option value="media">Média</option>
+                                    <option value="alta" selected>Alta</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descricaoChamado" class="form-label">Descrição Detalhada</label>
+                            <textarea class="form-control" id="descricaoChamado" rows="3" placeholder="Descreva o que está acontecendo..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="alert('Chamado criado com sucesso! (Simulação visual)')">Salvar Chamado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Chamado (Exemplo do Chamado #001) -->
+    <div class="modal fade" id="verChamadoModal" tabindex="-1" aria-labelledby="verChamadoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="verChamadoModalLabel">Detalhes do Chamado #001</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Autor:</strong> Carlos Silva</p>
+                    <p><strong>Título:</strong> Computador não liga após queda de energia</p>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="me-3">
+                            <strong>Prioridade:</strong> <span class="badge bg-danger">Alta</span>
+                        </div>
+                        <div>
+                            <strong>Status:</strong> <span class="badge bg-warning text-dark">Pendente</span>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Descrição:</strong></p>
+                    <div class="p-3 bg-light border rounded">
+                        Houve uma queda de energia no escritório hoje cedo e agora a minha CPU não dá nenhum sinal de vida. A luz da fonte atrás também está apagada. Preciso de ajuda urgente pois não consigo trabalhar.
+                    </div>
+                    
+                    <hr>
+                    
+                    <p><strong>Resposta Técnica:</strong></p>
+                    <div class="p-3 border rounded text-muted bg-light">
+                        <em>Ainda aguardando atendimento técnico.</em>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <!-- Sendo funcionário e o chamado pendente, ele poderia editar. Representação visual -->
+                    <button type="button" class="btn btn-warning text-dark me-auto">Editar (Simulação)</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCRIPTS                                    -->
+    <!-- ========================================== -->
+    
+    <!-- Bootstrap JS com Popper (necessário para Modais e Dropdowns) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vanilla JavaScript para alternância de telas -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Elementos DOM
+            const loginScreen = document.getElementById("login-screen");
+            const dashboardScreen = document.getElementById("dashboard-screen");
+            
+            const btnLogin = document.getElementById("btn-login");
+            const btnLogout = document.getElementById("btn-logout");
+            
+            // Evento para o botão de Login
+            btnLogin.addEventListener("click", function(e) {
+                e.preventDefault(); // Previne qualquer comportamento de envio padrão
+                
+                // Esconde a tela de login
+                loginScreen.classList.remove("d-flex");
+                loginScreen.classList.add("d-none");
+                
+                // Mostra a tela do dashboard
+                dashboardScreen.classList.remove("d-none");
+                // Como não usamos flex na raiz do dashboard, apenas remover o d-none é suficiente
+            });
+            
+            // Evento para o botão de Logout
+            btnLogout.addEventListener("click", function() {
+                // Esconde o dashboard
+                dashboardScreen.classList.add("d-none");
+                
+                // Mostra a tela de login novamente (restaurando as classes de flexbox para alinhar)
+                loginScreen.classList.remove("d-none");
+                loginScreen.classList.add("d-flex");
+                
+                // Limpa os campos do formulário visualmente
+                document.getElementById("emailInput").value = "";
+                document.getElementById("passwordInput").value = "";
+            });
+            
+        });
+    </script>
+</body>
+</html>
